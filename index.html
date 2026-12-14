@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7e9ed">
+  <meta name="description" content="A private menstrual cycle tracker that stores your dates on this device.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Cycle — Personal tracker</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><p class="eyebrow">YOUR PERSONAL TRACKER</p><h1>Cycle</h1></div>
+      <button class="icon-button" id="settingsBtn" aria-label="Settings">⚙</button>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-top"><span class="eyebrow">CYCLE OVERVIEW</span><span class="today-pill" id="todayLabel"></span></div>
+      <div class="hero-main"><div><div class="hero-day" id="cycleDay">—</div><div class="muted" id="cycleSub">Add a period start date to begin</div></div><div class="cycle-orb">♡</div></div>
+      <div class="progress-track"><div class="progress-fill" id="cycleProgress"></div></div>
+      <div class="stats">
+        <div class="stat"><span>Next period</span><strong id="nextPeriod">—</strong></div>
+        <div class="stat"><span>Estimated ovulation</span><strong id="ovulation">—</strong></div>
+      </div>
+      <p class="disclaimer">Predictions are estimates based on your recorded dates.</p>
+    </section>
+
+    <section class="section-head"><div><p class="eyebrow">YOUR MONTH</p><h2>Calendar</h2></div><div class="month-nav"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Next month">›</button></div></section>
+    <section class="card calendar-card">
+      <div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="calendar-grid" id="calendar"></div>
+      <div class="legend"><span><i class="dot period"></i>Period</span><span><i class="dot fertile"></i>Fertile window</span><span><i class="dot ovulation-dot"></i>Ovulation</span></div>
+    </section>
+
+    <section class="section-head records-head"><div><p class="eyebrow">YOUR HISTORY</p><h2>Period dates</h2></div><button class="primary small" id="addBtn">＋ Add dates</button></section>
+    <section class="card records-card">
+      <div id="recordsList" class="records-list"><p class="empty">No periods added yet. Add your most recent period start date to get started.</p></div>
+      <p class="small-note">Add the first day of each period. You can also add earlier dates to improve estimates.</p>
+    </section>
+
+    <footer>Private by design · Your dates stay on this device</footer>
+  </main>
+
+  <dialog id="dateDialog">
+    <form method="dialog" id="dateForm">
+      <div class="dialog-head"><div><p class="eyebrow">PERIOD HISTORY</p><h2 id="dialogTitle">Add period</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label for="startDate">Period start date</label><input type="date" id="startDate" required>
+      <label for="endDate">Period end date <span class="optional">(optional)</span></label><input type="date" id="endDate">
+      <p class="form-hint">The start date is the first day of bleeding. End dates help record duration but aren't required for cycle estimates.</p>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveDate" value="default">Save date</button></div>
+      <button type="button" class="delete-link hidden" id="deleteDate">Delete this record</button>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <form method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">PREFERENCES</p><h2>Settings & data</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <p class="form-hint">Your records are stored in this browser on this device. Clearing website data or changing browsers may remove them.</p>
+      <div class="data-actions"><button type="button" class="secondary" id="exportBtn">Export backup</button><label class="secondary import-label" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" hidden></div>
+      <div class="dialog-actions"><button class="primary" value="cancel">Done</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
