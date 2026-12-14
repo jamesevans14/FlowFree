@@ -27,3 +27,7 @@ The public GitHub Pages site contains only the app code. Your cycle dates are st
 
 ## Important estimate limitations
 Ovulation and fertile-window dates are calendar-based estimates, not confirmed ovulation. They can be inaccurate, particularly with irregular cycles or changing cycle lengths. Do not use this app to avoid pregnancy or as a substitute for contraception or medical advice.
+
+
+## Updating an existing GitHub Pages install
+Upload the updated project files, replacing the existing files in the repository. The service-worker cache has been bumped so the updated version should replace the old cached app after it has been opened online. If the iPhone still shows the previous version, close the installed app fully, open the GitHub Pages URL in Safari while online, refresh, then reopen the home-screen app.

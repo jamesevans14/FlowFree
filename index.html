@@ -13,7 +13,7 @@
 <body>
   <main class="app">
     <header class="topbar">
-      <div><p class="eyebrow">YOUR PERSONAL TRACKER</p><h1>Cycle</h1></div>
+      <div><p class="eyebrow" id="greeting">YOUR PERSONAL TRACKER</p><h1>Cycle</h1></div>
       <button class="icon-button" id="settingsBtn" aria-label="Settings">⚙</button>
     </header>
 
@@ -28,14 +28,14 @@
       <p class="disclaimer">Predictions are estimates based on your recorded dates.</p>
     </section>
 
-    <section class="section-head"><div><p class="eyebrow">YOUR MONTH</p><h2>Calendar</h2></div><div class="month-nav"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Next month">›</button></div></section>
+    <section class="section-head calendar-head"><div><p class="eyebrow">YOUR MONTH</p><h2>Calendar</h2></div><div class="calendar-actions"><button class="primary small" id="addBtn">＋ Add period</button><div class="month-nav"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Next month">›</button></div></div></section>
     <section class="card calendar-card">
       <div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <div class="calendar-grid" id="calendar"></div>
       <div class="legend"><span><i class="dot period"></i>Period</span><span><i class="dot fertile"></i>Fertile window</span><span><i class="dot ovulation-dot"></i>Ovulation</span></div>
     </section>
 
-    <section class="section-head records-head"><div><p class="eyebrow">YOUR HISTORY</p><h2>Period dates</h2></div><button class="primary small" id="addBtn">＋ Add dates</button></section>
+    <section class="section-head records-head"><div><p class="eyebrow">YOUR HISTORY</p><h2>Period dates</h2></div></section>
     <section class="card records-card">
       <div id="recordsList" class="records-list"><p class="empty">No periods added yet. Add your most recent period start date to get started.</p></div>
       <p class="small-note">Add the first day of each period. You can also add earlier dates to improve estimates.</p>
@@ -55,10 +55,28 @@
     </form>
   </dialog>
 
+  <dialog id="setupDialog" class="setup-dialog">
+    <form method="dialog" id="setupForm">
+      <div class="dialog-head"><div><p class="eyebrow">A LITTLE PERSONAL TOUCH</p><h2>Let's make this yours</h2></div></div>
+      <p class="form-hint">What name would you like Cycle to use when it greets you?</p>
+      <label for="setupName">Your name</label><input id="setupName" type="text" maxlength="32" placeholder="e.g. Alex" autocomplete="given-name" required>
+      <div class="dialog-actions"><button class="primary" id="saveSetup" value="default">Get started</button></div>
+    </form>
+  </dialog>
+
   <dialog id="settingsDialog">
-    <form method="dialog">
-      <div class="dialog-head"><div><p class="eyebrow">PREFERENCES</p><h2>Settings & data</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
-      <p class="form-hint">Your records are stored in this browser on this device. Clearing website data or changing browsers may remove them.</p>
+    <form method="dialog" id="settingsForm">
+      <div class="dialog-head"><div><p class="eyebrow">PREFERENCES</p><h2>Personalise Cycle</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label for="settingsName">Your name</label><input type="text" id="settingsName" maxlength="32" placeholder="Your name">
+      <label for="themeSelect">Colour theme</label>
+      <select id="themeSelect" class="theme-select">
+        <option value="rose">Rose pink</option>
+        <option value="blush">Soft blush</option>
+        <option value="lavender">Lavender</option>
+        <option value="lilac">Lilac purple</option>
+        <option value="berry">Berry pink</option>
+      </select>
+      <p class="form-hint">Your records and preferences are stored in this browser on this device. Clearing website data or changing browsers may remove them.</p>
       <div class="data-actions"><button type="button" class="secondary" id="exportBtn">Export backup</button><label class="secondary import-label" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" hidden></div>
       <div class="dialog-actions"><button class="primary" value="cancel">Done</button></div>
     </form>

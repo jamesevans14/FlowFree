@@ -1,7 +1,9 @@
 (() => {
   const KEY = "cycle-tracker-v1";
+  const PROFILE_KEY = "cycle-tracker-profile-v1";
   const $ = id => document.getElementById(id);
   let records = load();
+  let profile = loadProfile();
   let viewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   let editingId = null;
   const dateOnly = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
@@ -12,6 +14,18 @@
   const fmtShort = d => d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
   function load(){ try { const v=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(v)?v:[]; } catch { return []; } }
   function save(){ localStorage.setItem(KEY,JSON.stringify(records)); }
+  function loadProfile(){ try { return JSON.parse(localStorage.getItem(PROFILE_KEY)||'{"name":"","theme":"rose"}'); } catch { return {name:"",theme:"rose"}; } }
+  function saveProfile(){ localStorage.setItem(PROFILE_KEY,JSON.stringify(profile)); }
+  function applyProfile(){
+    document.documentElement.dataset.theme = profile.theme || "rose";
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    $("greeting").textContent = profile.name ? `${greeting} ${profile.name}` : "YOUR PERSONAL TRACKER";
+    $("settingsName").value = profile.name || "";
+    $("themeSelect").value = profile.theme || "rose";
+    const themeColors = {rose:"#f7e9ed",blush:"#f9e8ec",lavender:"#eee8f8",lilac:"#e9e2f5",berry:"#f3e1ed"};
+    document.querySelector('meta[name="theme-color"]').setAttribute("content",themeColors[profile.theme]||themeColors.rose);
+  }
   function sorted(){ return [...records].sort((a,b)=>a.start.localeCompare(b.start)); }
   function averageCycle(){
     const r=sorted(), gaps=[];
@@ -93,7 +107,22 @@
     records=records.filter(r=>r.id!==editingId);records.push(item);records.sort((a,b)=>a.start.localeCompare(b.start));save();$("dateDialog").close();render();toast("Period date saved.");
   });
   $("deleteDate").addEventListener("click",()=>{if(!editingId)return;records=records.filter(r=>r.id!==editingId);save();$("dateDialog").close();render();toast("Record deleted.");});
-  $("settingsBtn").addEventListener("click",()=>$("settingsDialog").showModal());
+  $("settingsBtn").addEventListener("click",()=>{applyProfile();$("settingsDialog").showModal();});
+  $("settingsForm").addEventListener("submit",e=>{
+    if(e.submitter?.value==="cancel")return;
+    profile.name=$("settingsName").value.trim().slice(0,32);
+    profile.theme=$("themeSelect").value;
+    saveProfile();applyProfile();toast("Your preferences have been saved.");
+  });
+  $("themeSelect").addEventListener("change",()=>{
+    profile.theme=$("themeSelect").value;applyProfile();saveProfile();
+  });
+  $("setupForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=$("setupName").value.trim().slice(0,32);
+    if(!name){toast("Please enter a name.");return;}
+    profile.name=name;profile.theme=profile.theme||"rose";saveProfile();applyProfile();$("setupDialog").close();
+  });
   $("exportBtn").addEventListener("click",()=>{
     const blob=new Blob([JSON.stringify({format:"cycle-tracker-backup-v1",records},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="cycle-tracker-backup.json";a.click();URL.revokeObjectURL(url);toast("Backup exported.");
   });
@@ -102,5 +131,7 @@
     try{const data=JSON.parse(await file.text());if(data.format!=="cycle-tracker-backup-v1"||!Array.isArray(data.records))throw Error();const valid=data.records.every(r=>r&&typeof r.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(r.start)&&(!r.end||(/^\d{4}-\d{2}-\d{2}$/.test(r.end)&&r.end>=r.start)));if(!valid)throw Error();records=data.records.map(r=>({id:r.id||`${Date.now()}-${Math.random()}`,start:r.start,end:r.end||""}));save();render();toast("Backup imported.");}catch{toast("That backup file doesn't look valid.");}e.target.value="";
   });
   if("serviceWorker" in navigator && location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  applyProfile();
   render();
+  if(!profile.name){$("setupDialog").showModal();}
 })();
